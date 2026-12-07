@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-search-opencode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "1:1 port of OpenCode's keyless WebSearch service (Exa, Firecrawl, Parallel, Tavily, TinyFish + sticky random cooldown failover) for DeepSeek Harness (ctx.web).",
   "type": "module",
   "keywords": [
@@ -39,10 +39,8 @@
   },
   "files": [
     "src",
-    "icon.svg",
     "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
+    "icon.svg"
   ],
   "engines": {
     "node": ">=20.3.0",
