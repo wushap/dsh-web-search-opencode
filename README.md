@@ -84,3 +84,32 @@ npx -y @deepseek-ai/dsh --profile web --dump-config | grep -A4 "^- id: web"
 ```bash
 npm test
 ```
+
+## 发布与收录（DSH 组合包规范）
+
+本包按 DSH「组合包（bundle）」规范打包，发布前 `package.json` 需携带以下元数据（均已就位）：
+
+| 字段 | 值 | 作用 |
+|---|---|---|
+| `dsh.manifestVersion` | `1` | manifest 格式标识，与包版本无关 |
+| `dsh.bundle.patch` | `./cordis.patch.yml` | 安装时应用的配置层（也可写成有序文件数组） |
+| `engines.dsh` | `>=0.2.2-0 <0.3.0` | 兼容的 DSH 版本范围；安装与启动都会校验。**注意**：候选版本是 `0.2.2-rc.x` 这类预发布版，范围里必须出现同 tuple 的预发布比较符（`0.2.2-0`），否则 semver 会因「默认排除预发布」直接判定不满足 |
+| `engines.node` | `>=20.3.0` | Node 运行时下限 |
+| `keywords` | 含 `dsh` `dsh-plugin` `dsh-bundle` `deepseek-harness` `cordis` | npm 与社区目录的检索入口 |
+| `icon` | SVG data URL | 已安装插件在 GUI 中的图标，缺省则显示默认图 |
+
+发布流程：
+
+```bash
+npm test                       # 6/6 通过后再发
+npm pack --dry-run             # 13 个文件、约 15.5 kB（test/ 不进包）
+npm publish --access public    # 发布到 npm，社区即可 dsh plugin --profile web add dsh-web-search-opencode
+git tag -a v1.0.0 -m "v1.0.0" && git push origin v1.0.0
+```
+
+GitHub 仓库侧（已设置）：
+
+- topics：`dsh-plugin` `deepseek-harness` `web-search` `cordis` `opencode` —— 社区目录与检索按 topic 归档
+- Release tag：`v1.0.0`（tag 触发 `.github/workflows/publish.yml`，需仓库 secret `NPM_TOKEN`）
+- 收录进插件市场需要向索引仓库提交条目（索引格式：`{name, title, description{en,zh}, homepage, repository, metadata{category, keywords}, versions[{version, source{type}}]}`），例如 `dsh-plugin-catalog`；也可在本地 **设置 → 插件市场 → 索引 URL** 加自建索引直接验证
+

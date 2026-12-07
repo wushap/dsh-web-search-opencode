@@ -4,11 +4,15 @@
   "description": "1:1 port of OpenCode's keyless WebSearch service (Exa, Firecrawl, Parallel, Tavily, TinyFish + sticky random cooldown failover) for DeepSeek Harness (ctx.web).",
   "type": "module",
   "keywords": [
-    "dsh-plugin",
-    "deepseek-harness",
     "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
     "cordis",
+    "cordis-plugin",
     "web-search",
+    "websearch",
+    "search-provider",
     "keyless",
     "opencode",
     "exa",
@@ -17,6 +21,15 @@
     "firecrawl",
     "parallel"
   ],
+  "homepage": "https://github.com/wushap/dsh-web-search-opencode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wushap/dsh-web-search-opencode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wushap/dsh-web-search-opencode/issues"
+  },
+  "author": "wushap",
   "license": "MIT",
   "main": "./src/index.js",
   "exports": {
@@ -31,14 +44,17 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=20.3.0",
+    "dsh": ">=0.2.2-0 <0.3.0"
   },
   "scripts": {
     "test": "node --test test/plugin.test.js"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFmNmZlYiIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0zOCAzOGwxMiAxMiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMiAyMmMzLTQgOS00IDEyIDAiIHN0cm9rZT0iIzliZTlmZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
 }
