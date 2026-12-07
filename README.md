@@ -23,7 +23,17 @@
 
 ## 安装方式
 
-### 方式一：通过 `dsh plugin` 一键安装（推荐）
+### 方式零：直接从 GitHub 安装
+
+```bash
+dsh plugin --profile web add github:wushap/dsh-web-search-opencode
+# 或可复现安装（锁定 commit）：
+dsh plugin --profile web add github:wushap/dsh-web-search-opencode#f85cd219311dcb06cd1c2a683ed89af148f4e6b7
+```
+
+仓库地址：<https://github.com/wushap/dsh-web-search-opencode>
+
+### 方式一：通过 `dsh plugin` 一键安装本地目录（推荐开发时使用）
 
 解压本插件目录后，把 `<profile>` 替换为你实际运行的环境（Web 端为 `web`，命令行无头端为 `headless`）：
 
