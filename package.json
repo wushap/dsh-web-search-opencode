@@ -1,0 +1,44 @@
+{
+  "name": "dsh-web-search-opencode",
+  "version": "1.0.0",
+  "description": "1:1 port of OpenCode's keyless WebSearch service (Exa, Firecrawl, Parallel, Tavily, TinyFish + sticky random cooldown failover) for DeepSeek Harness (ctx.web).",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "web-search",
+    "keyless",
+    "opencode",
+    "exa",
+    "tavily",
+    "tinyfish",
+    "firecrawl",
+    "parallel"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/plugin.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

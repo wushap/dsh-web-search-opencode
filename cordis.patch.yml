@@ -1,0 +1,17 @@
+# Bundle patch layer for dsh-web-search-opencode.
+#
+# Automatically appended to `dsh.profile.bundles` when installed via:
+#   dsh plugin --profile web add ./dsh-web-search-opencode
+#
+# Note: Cordis replaces the matched `id: web` config object rather than deep-merging,
+# so `fetchProvider: http` MUST be restated alongside `searchProvider` to keep
+# `web_fetch` pinned to the built-in anonymous HTTP fetcher.
+
+- id: web
+  config:
+    searchProvider: opencode-websearch
+    fetchProvider: http
+
+- insert:
+    - id: web-search-opencode
+      name: 'dsh-web-search-opencode'
