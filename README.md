@@ -93,10 +93,10 @@ npm test
 |---|---|---|
 | `dsh.manifestVersion` | `1` | manifest 格式标识，与包版本无关 |
 | `dsh.bundle.patch` | `./cordis.patch.yml` | 安装时应用的配置层（也可写成有序文件数组） |
-| `engines.dsh` | `>=0.2.2-0 <0.3.0` | 兼容的 DSH 版本范围；安装与启动都会校验。**注意**：候选版本是 `0.2.2-rc.x` 这类预发布版，范围里必须出现同 tuple 的预发布比较符（`0.2.2-0`），否则 semver 会因「默认排除预发布」直接判定不满足 |
+| `engines.dsh` | `>=0.2.2-0 <0.3.0` | 兼容的 DSH 版本范围，安装与启动都过 `evaluatePluginCompatibility`；该门禁以 `semver.satisfies(..., {includePrerelease: true})` 判定，所以 `0.2.2-rc.x` 这类预发布版也算匹配，一旦不满足则拒绝安装/启动。有它时 `peerDependencies` 里的 dsh 包不再参与判定 |
 | `engines.node` | `>=20.3.0` | Node 运行时下限 |
 | `keywords` | 含 `dsh` `dsh-plugin` `dsh-bundle` `deepseek-harness` `cordis` | npm 与社区目录的检索入口 |
-| `icon` | SVG data URL | 已安装插件在 GUI 中的图标，缺省则显示默认图 |
+| `icon` | `icon.svg`（**相对路径**） | 已安装插件在 GUI 中的图标。只接受包内相对文件且必须留在包目录内；允许 `.svg`/`.png`/`.jpg`/`.jpeg`/`.webp`、上限 256 KiB；写成 data URL 会被当作绝对/URI 路径直接报错，缺省则显示默认图 |
 
 发布流程：
 
